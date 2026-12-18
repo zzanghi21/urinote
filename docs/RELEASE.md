@@ -12,7 +12,7 @@ How to cut a release, and what still has to be in place before the first public 
 | Stability | CI: unit tests, Rust tests, desktop builds (Windows/macOS/Ubuntu), E2E on Ubuntu | E2E still non-blocking |
 | Data | Windows: JSON backup/restore in Settings | done |
 | Data | Android: Google system backup of notes (device key, logs and DB snapshots excluded) | done |
-| Data | Android: JSON backup/restore through the system file picker | to do |
+| Data | Android: JSON backup/restore through the system file picker | done |
 | Android | Release signing from `keystore.properties`, `npm run android:release` builds AAB + APK | done |
 | Android | Exact reminders via `SCHEDULE_EXACT_ALARM` (Play does not allow `USE_EXACT_ALARM` for a notes app) | done |
 | Android | Test on real phones: reminders, sharing with a PC on the same Wi-Fi, backup restore | owner |

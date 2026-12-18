@@ -132,6 +132,10 @@ pub fn run() {
         device::exact_alarms_allowed,
         #[cfg(mobile)]
         device::open_exact_alarm_settings,
+        #[cfg(mobile)]
+        device::backup_save,
+        #[cfg(mobile)]
+        device::backup_open,
     ]);
 
     // mobile: reminders are scheduled OS notifications (the OS shows them even if the app is closed)

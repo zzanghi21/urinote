@@ -1,10 +1,10 @@
 import { invoke } from "@tauri-apps/api/core";
 import { t } from "../i18n";
-import { isDesktopApp } from "./env";
+import { inTauri } from "./env";
 
 /** Saves a JSON file through a save dialog. false if cancelled */
 export async function saveJsonFile(fileName: string, contents: string): Promise<boolean> {
-  if (isDesktopApp) {
+  if (inTauri) {
     return invoke<boolean>("backup_save", {
       fileName,
       filterName: t("Urinote 백업 (JSON)"),
@@ -21,7 +21,7 @@ export async function saveJsonFile(fileName: string, contents: string): Promise<
 
 /** Reads a JSON file through an open dialog. null if cancelled */
 export async function openJsonFile(): Promise<string | null> {
-  if (isDesktopApp)
+  if (inTauri)
     return invoke<string | null>("backup_open", { filterName: t("Urinote 백업 (JSON)") });
   return new Promise((resolve) => {
     const input = Object.assign(document.createElement("input"), {

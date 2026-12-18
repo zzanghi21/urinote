@@ -41,7 +41,8 @@ adb install -r src-tauri/gen/android/app/build/outputs/apk/x86_64/debug/app-x86_
 - Phones use the single-pane layout; the back button / gesture returns from a note to the list.
 - Reminders are scheduled OS notifications (delivered even when the app is closed, on time via exact alarms — `SCHEDULE_EXACT_ALARM`; on Android 14+ the reminder picker offers the system switch); tapping one opens the note, also when the tap starts the app (`ReminderTapPlugin.kt`).
 - Friend sharing works as on the desktop. The device key lives in the app's private storage; `DevicePlugin.kt` supplies the phone's name and holds a Wi-Fi multicast lock so mDNS discovery sees other devices. The emulator sits behind NAT: it can't discover devices or be dialed, but it can connect to a PC with the PC's connection code.
-- Not on mobile yet: JSON backup, auto-update (updates come from the store / a new APK).
+- JSON backup and restore (Settings) go through the system "save to" screen and file picker (`DevicePlugin.kt`), so a backup can go to Downloads, Google Drive, etc.
+- Not on mobile: auto-update (updates come from the store / a new APK).
 
 ## Commands
 
