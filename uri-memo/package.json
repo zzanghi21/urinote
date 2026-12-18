@@ -1,7 +1,7 @@
 {
   "name": "urinote",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "license": "MIT",
   "repository": "github:zzanghi21/urinote",
   "type": "module",

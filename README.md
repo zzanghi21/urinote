@@ -6,6 +6,7 @@ Share notes with friends on the same Wi-Fi and edit them together in real time �
 
 - Design and development plan: [docs/DESIGN.md](docs/DESIGN.md)
 - Release procedure and readiness checklist (Windows, Android): [docs/RELEASE.md](docs/RELEASE.md)
+- Changes per version: [CHANGELOG.md](CHANGELOG.md)
 - Privacy policy: [PRIVACY.md](PRIVACY.md)
 - App source: [uri-memo/](uri-memo/)
 - Stack: Tauri 2 · React 19 · TypeScript · Vite · SQLite · Yjs · iroh (same-Wi-Fi P2P)
@@ -99,8 +100,8 @@ End-to-end tests drive the real app through WebDriver ([tauri-driver](https://v2
 
 ## Releasing and auto-update
 
-1. Bump the version in `uri-memo/package.json`, `uri-memo/src-tauri/tauri.conf.json` and `uri-memo/src-tauri/Cargo.toml`.
-2. Commit, then tag and push: `git tag v0.1.0 && git push origin v0.1.0`.
+1. Bump the version in `uri-memo/package.json`, `uri-memo/src-tauri/tauri.conf.json` and `uri-memo/src-tauri/Cargo.toml` (then `npm install --package-lock-only` and `cargo check` to update the lock files), and add the release to `CHANGELOG.md`.
+2. Commit, then tag and push: `git tag v1.0.0 && git push origin v1.0.0`.
 3. GitHub Actions builds signed installers and update files (`latest.json`) into a **draft** release.
 4. Review the draft and **publish** it. Installed apps check `releases/latest/download/latest.json` (15 s after start, then every 6 h) and offer "Install and restart".
 
