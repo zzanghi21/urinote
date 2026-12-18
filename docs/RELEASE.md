@@ -9,7 +9,7 @@ How to cut a release, and what still has to be in place before the first public 
 | Stability | Rendering errors show a reload screen instead of a blank window (`ErrorBoundary`) | done |
 | Stability | Rust panics are written to `urinote.log` before the app exits | done |
 | Stability | DB copied to `backups/` before each version's first run (`db_backup.rs`) | done |
-| Stability | CI: unit tests, Rust tests, desktop builds (Windows/macOS/Ubuntu), E2E on Ubuntu | E2E still non-blocking |
+| Stability | CI: unit tests, Rust tests, desktop builds (Windows/macOS/Ubuntu), E2E on Ubuntu | done |
 | Data | Windows: JSON backup/restore in Settings | done |
 | Data | Android: Google system backup of notes (device key, logs and DB snapshots excluded) | done |
 | Data | Android: JSON backup/restore through the system file picker | done |
