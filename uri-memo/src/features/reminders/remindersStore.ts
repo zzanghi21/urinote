@@ -100,6 +100,13 @@ export const useReminders = create<RemindersState>((set, get) => {
       useNotes.subscribe((s, prev) => {
         if (s.notes !== prev.notes) scheduleSync();
       });
+      // mobile: after the user allows exact alarms in system settings, reschedule so the
+      // existing reminders become exact too
+      if (remindersFireWhileClosed) {
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") scheduleSync();
+        });
+      }
       await sync();
     },
 

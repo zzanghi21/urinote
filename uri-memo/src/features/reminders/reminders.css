@@ -88,3 +88,9 @@
   flex: 1;
   min-width: 0;
 }
+
+.reminder-hint {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}

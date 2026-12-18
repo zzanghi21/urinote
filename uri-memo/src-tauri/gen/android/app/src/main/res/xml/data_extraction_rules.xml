@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: what Google's cloud backup and device-to-device transfer copy.
+     Notes (urinote.db) move to a new phone. The device key does not: two phones restored from one
+     backup would otherwise share an identity in friend sharing; the new phone makes its own key.
+     Keep in sync with backup_rules.xml (Android 11 and older). -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="p2p-device-key" />
+        <exclude domain="root" path="logs/" />
+        <exclude domain="root" path="backups/" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" path="p2p-device-key" />
+        <exclude domain="root" path="logs/" />
+        <exclude domain="root" path="backups/" />
+    </device-transfer>
+</data-extraction-rules>

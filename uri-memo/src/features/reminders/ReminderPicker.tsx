@@ -6,6 +6,7 @@ import {
   toLocalInput,
 } from "../../domain/reminder";
 import { useT } from "../../i18n";
+import { exactRemindersAllowed, openExactReminderSettings } from "../../platform/reminders";
 import "./reminders.css";
 
 interface Props {
@@ -103,11 +104,36 @@ export function ReminderFields({ value, onChange }: Props) {
         </button>
       </div>
       {error && <p className="reminder-error">{error}</p>}
+      <ExactAlarmHint />
       {value && (
         <button type="button" className="text-btn danger" onClick={() => onChange(null)}>
           {t("알림 해제")}
         </button>
       )}
     </div>
+  );
+}
+
+/** Android 14+ without the exact-alarm permission: reminders may ring late, so offer the setting */
+function ExactAlarmHint() {
+  const t = useT();
+  const [allowed, setAllowed] = useState(true);
+
+  useEffect(() => {
+    const check = () => void exactRemindersAllowed().then(setAllowed);
+    check();
+    // re-check when the user comes back from system settings
+    document.addEventListener("visibilitychange", check);
+    return () => document.removeEventListener("visibilitychange", check);
+  }, []);
+
+  if (allowed) return null;
+  return (
+    <p className="reminder-hint">
+      {t("알림이 늦게 울릴 수 있습니다.")}{" "}
+      <button type="button" className="link-btn" onClick={() => void openExactReminderSettings()}>
+        {t("정시 알림 허용")}
+      </button>
+    </p>
   );
 }

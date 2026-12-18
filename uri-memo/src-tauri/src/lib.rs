@@ -128,6 +128,10 @@ pub fn run() {
         backup::backup_open,
         #[cfg(desktop)]
         desktop::tray_set_labels,
+        #[cfg(mobile)]
+        device::exact_alarms_allowed,
+        #[cfg(mobile)]
+        device::open_exact_alarm_settings,
     ]);
 
     // mobile: reminders are scheduled OS notifications (the OS shows them even if the app is closed)

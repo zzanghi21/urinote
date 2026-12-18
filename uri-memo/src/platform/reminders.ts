@@ -60,6 +60,24 @@ interface TapEvent {
   id?: number;
 }
 
+/**
+ * Whether reminders ring at the exact minute. Android 14+ needs the user's "Alarms & reminders"
+ * permission; without it Android may deliver them late. Always true elsewhere.
+ */
+export async function exactRemindersAllowed(): Promise<boolean> {
+  if (!isMobileApp) return true;
+  try {
+    return await invoke<boolean>("exact_alarms_allowed");
+  } catch {
+    return true;
+  }
+}
+
+/** Opens the system setting for exact reminders (Android) */
+export async function openExactReminderSettings() {
+  await invoke("open_exact_alarm_settings");
+}
+
 /** Whether due reminders fire while the app is closed (the OS delivers them) */
 export const remindersFireWhileClosed = isMobileApp;
 
