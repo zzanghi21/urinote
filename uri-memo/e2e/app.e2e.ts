@@ -44,8 +44,28 @@ async function titles(a: App) {
   );
 }
 
-async function editorText(a: App) {
-  return a.execute(() => document.querySelector(".note-editor-content")?.textContent ?? "");
+/**
+ * Types into the note editor at the start (`atStart`) or where the caret is. Uses the browser's
+ * editing command, which ProseMirror handles like typing: WebKitWebDriver's send-keys drops or
+ * loses characters in a contenteditable.
+ */
+async function typeInEditor(a: App, text: string, atStart = false) {
+  await a.execute(
+    (t: string, start: boolean) => {
+      const editor = document.querySelector<HTMLElement>(".note-editor-content")!;
+      editor.focus();
+      if (start) {
+        const range = document.createRange();
+        range.setStart(editor.firstElementChild!, 0);
+        range.collapse(true);
+        getSelection()!.removeAllRanges();
+        getSelection()!.addRange(range);
+      }
+      document.execCommand("insertText", false, t);
+    },
+    text,
+    atStart,
+  );
 }
 
 async function newNote(a: App, text: string) {
@@ -53,12 +73,7 @@ async function newNote(a: App, text: string) {
   const editor = a.$(".note-editor-content");
   await editor.waitForExist();
   await editor.click();
-  await editor.addValue(text);
-  // WebKitWebDriver may not deliver send-keys to contenteditable: insert through the browser's
-  // editing command instead, which ProseMirror handles like typing
-  if (!(await editorText(a)).includes(text)) {
-    await a.execute((t) => document.execCommand("insertText", false, t), text);
-  }
+  await typeInEditor(a, text);
   await a.pause(SAVE_WAIT_MS);
 }
 
@@ -137,20 +152,7 @@ describe("Urinote desktop app", () => {
     const editor = a.$(".note-editor-content");
     await editor.waitForExist({ timeout: 15_000 });
     await editor.click();
-    await a.keys(["Control", "Home"]);
-    await a.keys("Weekly ");
-    // same WebKitWebDriver fallback as in newNote: insert at the start of the first line
-    if (!(await editorText(a)).includes("Weekly")) {
-      await a.execute(() => {
-        const first = document.querySelector(".note-editor-content")!.firstElementChild!;
-        const range = document.createRange();
-        range.setStart(first, 0);
-        range.collapse(true);
-        getSelection()!.removeAllRanges();
-        getSelection()!.addRange(range);
-        document.execCommand("insertText", false, "Weekly ");
-      });
-    }
+    await typeInEditor(a, "Weekly ", true);
     await a.pause(SAVE_WAIT_MS);
 
     await a.switchToWindow(hub);
