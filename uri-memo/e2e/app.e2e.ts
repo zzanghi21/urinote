@@ -139,6 +139,18 @@ describe("Urinote desktop app", () => {
     await editor.click();
     await a.keys(["Control", "Home"]);
     await a.keys("Weekly ");
+    // same WebKitWebDriver fallback as in newNote: insert at the start of the first line
+    if (!(await editorText(a)).includes("Weekly")) {
+      await a.execute(() => {
+        const first = document.querySelector(".note-editor-content")!.firstElementChild!;
+        const range = document.createRange();
+        range.setStart(first, 0);
+        range.collapse(true);
+        getSelection()!.removeAllRanges();
+        getSelection()!.addRange(range);
+        document.execCommand("insertText", false, "Weekly ");
+      });
+    }
     await a.pause(SAVE_WAIT_MS);
 
     await a.switchToWindow(hub);
