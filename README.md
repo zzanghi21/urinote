@@ -5,6 +5,8 @@ Sticky notes for the desktop (Windows / macOS / Ubuntu), with a mobile app (Andr
 Share notes with friends on the same Wi-Fi and edit them together in real time — no server, no account.
 
 - Design and development plan: [docs/DESIGN.md](docs/DESIGN.md)
+- Release procedure and readiness checklist (Windows, Android): [docs/RELEASE.md](docs/RELEASE.md)
+- Privacy policy: [PRIVACY.md](PRIVACY.md)
 - App source: [uri-memo/](uri-memo/)
 - Stack: Tauri 2 · React 19 · TypeScript · Vite · SQLite · Yjs · iroh (same-Wi-Fi P2P)
 - UI languages: Korean (default) and English
@@ -31,12 +33,13 @@ All platforms: Node.js 24+, Rust stable (rustup)
 cd uri-memo
 npm run android:apk              # debug APK for the emulator (x86_64)
 npm run android:apk -- aarch64   # debug APK for phones
+npm run android:release          # signed release AAB + APK (docs/RELEASE.md)
 adb install -r src-tauri/gen/android/app/build/outputs/apk/x86_64/debug/app-x86_64-debug.apk
 ```
 
 - `tauri android build` links the Rust library into the Gradle project with a symlink. On Windows that needs **Developer Mode** (Settings → System → For developers). Without it, `npm run android:apk` copies the library instead.
 - Phones use the single-pane layout; the back button / gesture returns from a note to the list.
-- Reminders are scheduled OS notifications (delivered even when the app is closed, on time via exact alarms — `USE_EXACT_ALARM`); tapping one opens the note, also when the tap starts the app (`ReminderTapPlugin.kt`).
+- Reminders are scheduled OS notifications (delivered even when the app is closed, on time via exact alarms — `SCHEDULE_EXACT_ALARM`; on Android 14+ the reminder picker offers the system switch); tapping one opens the note, also when the tap starts the app (`ReminderTapPlugin.kt`).
 - Friend sharing works as on the desktop. The device key lives in the app's private storage; `DevicePlugin.kt` supplies the phone's name and holds a Wi-Fi multicast lock so mDNS discovery sees other devices. The emulator sits behind NAT: it can't discover devices or be dialed, but it can connect to a PC with the PC's connection code.
 - Not on mobile yet: JSON backup, auto-update (updates come from the store / a new APK).
 
