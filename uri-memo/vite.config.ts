@@ -24,6 +24,8 @@ export default defineConfig(() => ({
           port: 1421,
         }
       : undefined,
+    // the license notice shown in Settings → About lives in the repository root
+    fs: { allow: [".", "../THIRD_PARTY_LICENSES.md"] },
     watch: {
       // 3. tell Vite to ignore watching `src-tauri`
       ignored: ["**/src-tauri/**"],

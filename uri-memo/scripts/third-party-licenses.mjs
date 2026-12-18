@@ -80,7 +80,7 @@ function rustCrates() {
         version: p.version,
         license: p.license ?? (p.license_file ? "see license file" : "UNKNOWN"),
         texts: licenseTexts(dir, p.license_file ?? undefined),
-        repository: p.repository ?? "https://crates.io/crates/${p.name}",
+        repository: p.repository ?? `https://crates.io/crates/${p.name}`,
       };
     });
 }
@@ -136,6 +136,12 @@ writeFileSync(
     `## Rust crates (${rust.length})`,
     "",
     table(rust),
+    "",
+    "## Android libraries",
+    "",
+    "The Android app also includes these libraries, all under the Apache License 2.0 (text below):",
+    "AndroidX (Jetpack) libraries, Material Components for Android, the Kotlin standard library",
+    "and Jackson (via Tauri's Android runtime).",
     "",
     ...(missing.length
       ? [

@@ -37,3 +37,18 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+
+/* Settings → About: the open-source license notice */
+.license-text {
+  max-height: 40vh;
+  overflow: auto;
+  margin: 8px 0 0;
+  padding: 8px;
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}

@@ -9,6 +9,7 @@ import {
   type Theme,
 } from "../../domain/settings";
 import { useT } from "../../i18n";
+import { AboutSection } from "./AboutSection";
 import { exportBackup, importBackup } from "./backupActions";
 import { useSettings } from "./settingsStore";
 import "../share/share.css";
@@ -95,6 +96,7 @@ export function SettingsDialog() {
         <p className="dialog-hint">{t("스티키 창의 +는 그 메모와 같은 색으로 만듭니다.")}</p>
 
         <BackupSection />
+        <AboutSection />
       </section>
     </div>
   );
