@@ -16,6 +16,7 @@ use node::{Node, NodeEvent, NodeOptions};
 
 /// Secure-store entry name. The service name is the app identifier, so the second test instance
 /// (tauri.dev2.conf.json) gets a different device key.
+#[cfg(desktop)]
 const KEYRING_USER: &str = "p2p-device-key";
 /// File holding the device key when no secure store is available (app local data folder)
 const KEY_FILE: &str = "p2p-device-key";

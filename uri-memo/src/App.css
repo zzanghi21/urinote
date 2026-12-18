@@ -636,3 +636,15 @@ input:focus-visible {
   flex: 1;
   min-width: 0;
 }
+
+/* ErrorBoundary: shown instead of a blank window after a rendering error */
+.crash-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 100vh;
+  padding: 24px;
+  text-align: center;
+}

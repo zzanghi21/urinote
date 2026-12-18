@@ -79,8 +79,22 @@ fn reminder_tap_plugin<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
         .build()
 }
 
+/// Writes panics to the app log before the default handling (release builds abort on panic and
+/// have no console, so otherwise a crash leaves no trace on the user's machine)
+fn log_panics() {
+    let default = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |info| {
+        let thread = std::thread::current();
+        // message and source location (release binaries are stripped, so a backtrace has no names)
+        log::error!("panic in thread '{}': {info}", thread.name().unwrap_or("?"));
+        log::logger().flush();
+        default(info);
+    }));
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    log_panics();
     let builder = tauri::Builder::default();
 
     // the single-instance plugin must be registered first

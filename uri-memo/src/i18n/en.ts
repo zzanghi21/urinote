@@ -12,6 +12,12 @@ export const en: Record<string, Translation> = {
   // common
   "저장소를 열지 못했습니다.": "Could not open the note storage.",
   "불러오는 중…": "Loading…",
+  "문제가 생겨 화면을 표시하지 못했습니다.": "Something went wrong and the screen couldn't be shown.",
+  "메모는 저장되어 있습니다. 다시 불러오면 이어서 쓸 수 있습니다.":
+    "Your notes are saved. Reload to continue where you left off.",
+  "다시 불러오기": "Reload",
+  "알림이 늦게 울릴 수 있습니다.": "Reminders may ring late.",
+  "정시 알림 허용": "Allow on-time reminders",
   설정: "Settings",
   "설정@set": "Set",
   닫기: "Close",

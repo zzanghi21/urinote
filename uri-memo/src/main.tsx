@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { initSettings } from "./features/settings/settingsStore";
 import { initLogging } from "./platform/logging";
 import "./App.css";
@@ -18,7 +19,9 @@ async function render() {
     root = <StickyApp noteId={stickyNoteId} />;
   }
   ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
-    <React.StrictMode>{root}</React.StrictMode>,
+    <React.StrictMode>
+      <ErrorBoundary>{root}</ErrorBoundary>
+    </React.StrictMode>,
   );
 }
 
